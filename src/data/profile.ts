@@ -18,7 +18,7 @@ export const profile = {
   resumeDownloadName: "Vinay_Yadav_Resume.pdf",
   portraitUrl: "/images/vinay-yadav.jpg",
   availability: "Open to Software Engineering, Full-Stack & AI/ML Roles (2027 Grad)",
-  siteUrl: "https://vinayyadav.dev",
+  siteUrl: "https://vinay-portfolio-swart.vercel.app",
   about: {
     paragraphs: [
       "I am a final-year B.Tech Information Technology student at Vidyalankar Institute of Technology, Mumbai (CGPI 9.84), focused on engineering reliable full-stack applications, applied AI systems, and backend automation pipelines.",
