@@ -10,8 +10,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, priority = false }: ProjectCardProps) {
-  const displayedTech = project.technologies.slice(0, 5);
-  const extraCount = project.technologies.length - displayedTech.length;
+  const displayedTech = project.cardTechnologies.slice(0, 4);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111116] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.18] hover:bg-[#14141b]">
@@ -26,10 +25,10 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           </span>
           <span
             className={`rounded-full border px-2 py-0.5 font-mono text-[10px] ${
-              project.status === "In Progress"
-                ? "border-amber-400/25 bg-amber-500/10 text-amber-200"
-                : project.status === "Deployed"
-                  ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-200"
+              project.status === "Deployed"
+                ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-200"
+                : project.status === "Research Prototype"
+                  ? "border-violet-400/25 bg-violet-500/10 text-violet-200"
                   : "border-white/10 bg-white/[0.04] text-zinc-300"
             }`}
           >
@@ -41,14 +40,13 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           <h3 className="text-lg font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-indigo-200">
             {project.title}
           </h3>
-          <p className="mt-0.5 text-xs font-medium text-zinc-400">{project.subtitle}</p>
         </Link>
 
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-zinc-400">
           {project.shortDescription}
         </p>
 
-        {/* Tech tags */}
+        {/* Maximum 3-4 key technologies */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {displayedTech.map((tech) => (
             <span
@@ -58,14 +56,9 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
               {tech}
             </span>
           ))}
-          {extraCount > 0 && (
-            <span className="rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] text-zinc-500">
-              +{extraCount}
-            </span>
-          )}
         </div>
 
-        {/* Action row */}
+        {/* Clean action row */}
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
           <Link
             href={`/projects/${project.slug}`}
@@ -96,7 +89,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
               className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
             >
               <GitHubIcon className="h-3 w-3" />
-              <span>Code</span>
+              <span>GitHub</span>
             </a>
           </div>
         </div>

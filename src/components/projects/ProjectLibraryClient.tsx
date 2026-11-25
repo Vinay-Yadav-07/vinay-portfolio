@@ -4,10 +4,8 @@ import { useMemo, useState } from "react";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import {
   allProjectCategories,
-  allProjectTypes,
   type Project,
   type ProjectCategory,
-  type ProjectType,
 } from "@/data/projects";
 import { ProjectCard } from "./ProjectCard";
 
@@ -15,12 +13,13 @@ interface ProjectLibraryClientProps {
   projects: Project[];
 }
 
+type StatusFilter = "All" | Project["status"];
 type SortOption = "featured" | "az" | "tech-count";
 
 export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | "All">("All");
-  const [selectedType, setSelectedType] = useState<ProjectType | "All">("All");
+  const [selectedStatus, setSelectedStatus] = useState<StatusFilter>("All");
   const [selectedTech, setSelectedTech] = useState<string>("All");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
 
@@ -39,7 +38,6 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
         project.title.toLowerCase().includes(q) ||
         project.subtitle.toLowerCase().includes(q) ||
         project.shortDescription.toLowerCase().includes(q) ||
-        project.repoName.toLowerCase().includes(q) ||
         project.technologies.some((t) => t.toLowerCase().includes(q));
 
       const matchesCategory =
@@ -47,13 +45,13 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
         project.category === selectedCategory ||
         project.categories.includes(selectedCategory);
 
-      const matchesType =
-        selectedType === "All" || project.projectType === selectedType;
+      const matchesStatus =
+        selectedStatus === "All" || project.status === selectedStatus;
 
       const matchesTech =
         selectedTech === "All" || project.technologies.includes(selectedTech);
 
-      return matchesSearch && matchesCategory && matchesType && matchesTech;
+      return matchesSearch && matchesCategory && matchesStatus && matchesTech;
     });
 
     return [...filtered].sort((a, b) => {
@@ -62,19 +60,19 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
       return (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99);
     });
-  }, [projects, searchQuery, selectedCategory, selectedType, selectedTech, sortBy]);
+  }, [projects, searchQuery, selectedCategory, selectedStatus, selectedTech, sortBy]);
 
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
     selectedCategory !== "All" ||
-    selectedType !== "All" ||
+    selectedStatus !== "All" ||
     selectedTech !== "All" ||
     sortBy !== "featured";
 
   const resetFilters = () => {
     setSearchQuery("");
     setSelectedCategory("All");
-    setSelectedType("All");
+    setSelectedStatus("All");
     setSelectedTech("All");
     setSortBy("featured");
   };
@@ -122,23 +120,21 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
             </select>
           </div>
 
-          {/* Project Type filter */}
+          {/* Status filter */}
           <div className="md:col-span-2">
-            <label htmlFor="type-filter" className="block text-xs font-medium text-zinc-400">
-              Project Type
+            <label htmlFor="status-filter" className="block text-xs font-medium text-zinc-400">
+              Status
             </label>
             <select
-              id="type-filter"
-              value={selectedType}
-              onChange={(e) => setSelectedType(e.target.value as ProjectType | "All")}
+              id="status-filter"
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value as StatusFilter)}
               className="mt-1.5 w-full rounded-lg border border-white/[0.1] bg-[#0a0a0e] px-3 py-2 text-sm text-zinc-100 focus:border-indigo-400 focus:outline-none"
             >
-              <option value="All">All Types</option>
-              {allProjectTypes.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
+              <option value="All">All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="Deployed">Deployed</option>
+              <option value="Research Prototype">Research Prototype</option>
             </select>
           </div>
 
@@ -200,8 +196,9 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
       {/* Results count */}
       <div className="flex items-center justify-between text-sm text-zinc-400">
         <p>
-          Showing <span className="font-mono font-medium text-zinc-100">{filteredProjects.length}</span>{" "}
-          of <span className="font-mono">{projects.length}</span> verified projects
+          Showing{" "}
+          <span className="font-mono font-medium text-zinc-100">{filteredProjects.length}</span> of{" "}
+          <span className="font-mono">{projects.length}</span> verified projects
         </p>
 
         {hasActiveFilters && (
@@ -225,9 +222,7 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
         </div>
       ) : (
         <div className="rounded-2xl border border-white/[0.08] bg-[#111116] px-6 py-16 text-center">
-          <p className="text-base font-semibold text-zinc-100">
-            No matching projects found
-          </p>
+          <p className="text-base font-semibold text-zinc-100">No matching projects found</p>
           <p className="mt-2 text-sm text-zinc-400">
             Try clearing your search term or selecting a broader technology or category filter.
           </p>

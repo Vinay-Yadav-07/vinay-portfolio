@@ -1,18 +1,17 @@
 export type ProjectCategory =
+  | "Software Engineering"
+  | "Full-Stack Development"
   | "Artificial Intelligence"
-  | "Full Stack Development"
   | "Machine Learning"
   | "Deep Learning"
-  | "Automation"
-  | "Backend Development"
-  | "Data Science";
+  | "Data Science"
+  | "Automation";
 
 export type ProjectType =
   | "Full-Stack AI System"
   | "ML / Research System"
   | "Full-Stack Web App"
-  | "Automation Pipeline"
-  | "Architecture Prototype";
+  | "Automation Pipeline";
 
 export interface ArchitectureStage {
   label: string;
@@ -38,9 +37,14 @@ export interface Project {
   featured: boolean;
   featuredOrder?: number;
   year: string;
-  status: "Completed" | "Research Prototype" | "Deployed" | "In Progress";
+  status: "Completed" | "Research Prototype" | "Deployed";
+  cardTechnologies: string[];
   technologies: string[];
   githubUrl: string;
+  secondaryRepos?: {
+    label: string;
+    url: string;
+  }[];
   liveUrl?: string;
   screenshots?: {
     src: string;
@@ -49,8 +53,8 @@ export interface Project {
   }[];
   visualTheme: {
     accent: "indigo" | "cyan" | "emerald" | "amber" | "violet";
-    diagramType: "rag" | "ensemble" | "pipeline" | "civic" | "marketplace" | "outreach" | "pgm" | "fuzzy" | "cloud" | "schema";
     badge: string;
+    domainLabel: string;
   };
   caseStudy: {
     overview: string;
@@ -75,16 +79,17 @@ export const projects: Project[] = [
     slug: "researchmind",
     repoName: "research-assistant-dev",
     title: "ResearchMind",
-    subtitle: "Evidence-Grounded Multi-Agent AI Research Assistant",
+    subtitle: "Evidence-Grounded Multi-Agent Research Assistant",
     shortDescription:
-      "Full-stack agentic literature analysis platform enforcing strict workspace knowledge boundaries, hybrid pgvector + FTS retrieval, two-phase NLI claim verification, and in-PDF highlighted citations.",
+      "Full-stack AI research platform combining hybrid pgvector search, multi-agent claim verification, and in-PDF citation highlighting.",
     category: "Artificial Intelligence",
-    categories: ["Artificial Intelligence", "Full Stack Development", "Backend Development"],
+    categories: ["Artificial Intelligence", "Full-Stack Development", "Software Engineering"],
     projectType: "Full-Stack AI System",
     featured: true,
     featuredOrder: 1,
     year: "2026",
     status: "Completed",
+    cardTechnologies: ["Next.js", "FastAPI", "LangGraph", "PostgreSQL"],
     technologies: [
       "Next.js 16",
       "React 19",
@@ -102,18 +107,18 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Vinay-Yadav-07/research-assistant-dev",
     visualTheme: {
       accent: "indigo",
-      diagramType: "rag",
-      badge: "NAVONMESH 2026 • 2nd Prize",
+      badge: "NAVONMESH 2026 · 2nd Prize",
+      domainLabel: "Multi-Agent RAG & Full-Stack",
     },
     caseStudy: {
       overview:
-        "ResearchMind is a full-stack multi-agent RAG platform engineered for academic and scientific literature analysis. Built as my Final Year B.Tech Major Project at VIT Mumbai (winning Second Prize – Best Project at NAVONMESH 2026), it isolates every factual statement into an atomic claim verified against uploaded research papers with direct in-PDF page and quote highlighting.",
+        "ResearchMind is a full-stack multi-agent RAG platform engineered for academic and scientific literature analysis. Built as a Final Year B.Tech Major Project at VIT Mumbai (Second Prize — Best Project, NAVONMESH 2026), it isolates factual statements into atomic claims verified against uploaded PDFs with verbatim page highlighting.",
       problemStatement:
-        "Standard LLMs and naive RAG pipelines suffer from parametric knowledge leakage, hallucinated citations, and overconfident answers even when a user's document corpus lacks supporting evidence.",
+        "Standard LLMs and naive RAG pipelines suffer from parametric knowledge leakage, unverifiable citations, and overconfident answers when the user's document corpus lacks supporting evidence.",
       objective:
-        "Design a verifiable research assistant whose answers originate strictly from workspace documents, quantify evidence sufficiency before synthesis, verify every claim against retrieved passages, and abstain or request user approval when corpus evidence is incomplete.",
+        "Design a verifiable research assistant whose responses originate strictly from workspace papers, gate insufficient evidence before synthesis, verify every claim against retrieved passages, and highlight exact source quotes.",
       proposedSolution:
-        "Implemented a LangGraph state-machine pipeline backed by FastAPI and PostgreSQL/pgvector with Row-Level Security. The system combines hybrid dense + lexical retrieval, Reciprocal Rank Fusion, cross-encoder reranking, calibrated sufficiency gating, Human-in-the-Loop checkpoints, and a two-phase NLI + LLM verification loop.",
+        "Implemented a LangGraph state-machine pipeline backed by FastAPI and Supabase PostgreSQL/pgvector with Row-Level Security, combining hybrid semantic + keyword retrieval, Reciprocal Rank Fusion, cross-encoder reranking, HITL approval checkpoints, and two-phase NLI + LLM verification.",
       keyFeatures: [
         "Strict workspace knowledge boundary enforced via PostgreSQL Row-Level Security (RLS) and workspace semantic compatibility checks (0.83 cosine threshold).",
         "Section-aware PDF ingestion with PyMuPDF4LLM, scanned-PDF rejection, DOI resolution via Crossref/OpenAlex, and 350–450 token chunking.",
@@ -139,7 +144,7 @@ export const projects: Project[] = [
       implementationDetails: [
         "Alembic database migrations (0001 through 0008) managing documents, chunks, conversations, LangGraph checkpoints, research analyses, and knowledge graphs.",
         "Pluggable provider architecture (`providers/live`, `providers/local`, `providers/fakes`) enabling full offline deterministic testing with >900 unit and integration tests.",
-        "Dual-tier LLM routing using Groq (`gpt-oss-20b`) for low-latency query analysis and Google Gemini for strong synthesis and judging.",
+        "Dual-tier LLM routing using Groq (`gpt-oss-20b`) for low-latency query analysis and Google Gemini for synthesis and judging.",
         "Containerized CPU-only PyTorch Dockerfile with pre-baked Hugging Face model weights and GitHub Actions CI/CD (ruff, mypy, pytest, ESLint, Playwright E2E).",
       ],
       challengesAndDecisions: [
@@ -149,7 +154,7 @@ export const projects: Project[] = [
         },
         {
           challenge: "Running embeddings, reranking, and NLI verification cost-effectively without GPU servers.",
-          decision: "Benchmarked CPU-optimized ONNX/PyTorch models (`bge-small-en-v1.5`, `MiniLM-L-6-v2`, `nli-deberta-v3-xsmall`) and pre-baked weights into the Docker image using CPU-only PyTorch wheels.",
+          decision: "Benchmarked CPU-optimized models (`bge-small-en-v1.5`, `MiniLM-L-6-v2`, `nli-deberta-v3-xsmall`) and pre-baked weights into the Docker image using CPU-only PyTorch wheels.",
         },
       ],
       outcomes: [
@@ -171,14 +176,15 @@ export const projects: Project[] = [
     title: "MedRec Ensemble",
     subtitle: "Multilabel Discharge Medication Recommendation from EHR Notes",
     shortDescription:
-      "Clinical NLP research system predicting 647 discharge medication labels across 3,058 EHR admissions using a validation-locked 7-model ensemble and decoupled BioMistral-7B (QLoRA) explanations.",
+      "Academic research prototype predicting 647 discharge medication labels across 3,058 EHR notes via a 7-model ensemble and BioMistral-7B QLoRA.",
     category: "Deep Learning",
-    categories: ["Deep Learning", "Machine Learning", "Artificial Intelligence", "Backend Development"],
+    categories: ["Deep Learning", "Machine Learning", "Data Science", "Artificial Intelligence"],
     projectType: "ML / Research System",
     featured: true,
     featuredOrder: 2,
     year: "2026",
     status: "Research Prototype",
+    cardTechnologies: ["Python", "PyTorch", "Transformers", "Scikit-learn"],
     technologies: [
       "Python",
       "FastAPI",
@@ -194,56 +200,56 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Vinay-Yadav-07/Multilabel-Discharge-Medication-Recommendation",
     visualTheme: {
       accent: "violet",
-      diagramType: "ensemble",
-      badge: "647-Label Clinical NLP",
+      badge: "Academic Research Prototype",
+      domainLabel: "Clinical NLP & Deep Learning",
     },
     caseStudy: {
       overview:
-        "An empirical clinical NLP prototype predicting discharge medication sets from Electronic Health Record (EHR) notes over a corpus of 3,058 hospital admissions and a fixed 647-label medication vocabulary. It evaluates seven classical ML, sequence deep learning, and biomedical transformer models, fuses them in a validation-locked probability ensemble, and serves plain-language medication summaries via a decoupled BioMistral-7B QLoRA adapter.",
+        "An academic research prototype (not a clinically validated product) for multilabel discharge medication prediction from Electronic Health Record (EHR) notes over a corpus of 3,058 hospital admissions and a 647-label medication vocabulary. It benchmarks seven classical ML, sequence deep learning, and biomedical transformer models, fuses them via validation-locked ensemble weights, and serves plain-language drug explanations through a decoupled BioMistral-7B QLoRA adapter.",
       problemStatement:
-        "Clinical discharge summaries contain dense, domain-specific terminology across hundreds of candidate medications with severe class imbalance, while raw predicted drug names lack patient-friendly context.",
+        "Clinical discharge summaries contain dense, domain-specific terminology across hundreds of candidate medications with severe class imbalance, while raw predicted drug names lack patient-friendly explanations.",
       objective:
-        "Benchmark classical, recurrent, and biomedical transformer architectures on 647-label EHR prediction, lock reproducible ensemble weights on a dedicated validation split, and generate plain-language drug explanations without contaminating prediction probabilities.",
+        "Evaluate classical, recurrent, and biomedical transformer architectures on 647-label EHR prediction, calibrate reproducible ensemble weights on a validation split, and decouple natural-language description generation from prediction scoring.",
       proposedSolution:
-        "Trained seven diverse classifiers (XGBoost, Random Forest, Logistic Regression over TF-IDF, BiLSTM, Bio_ClinicalBERT, BioBERT v1.1, and BioMistral) on 2,518 training admissions, calibrated linear ensemble weights and threshold (0.325) on 270 validation cases, and attached a decoupled BioMistral-7B QLoRA (checkpoint-58) description generator behind a FastAPI inference server (`live_app.py`).",
+        "Trained seven models (XGBoost, Random Forest, Logistic Regression over TF-IDF, BiLSTM, Bio_ClinicalBERT, BioBERT v1.1, and BioMistral) across 2,518 training admissions, locked ensemble weights and threshold (0.325) on 270 validation cases, and served inference plus decoupled BioMistral-7B QLoRA (`checkpoint-58`) descriptions via FastAPI (`live_app.py`).",
       keyFeatures: [
-        "3,058-admission EHR corpus partitioned cleanly into 2,518 training, 270 validation, and 270 held-out test records.",
-        "Unified 647-label binary multilabel vocabulary (`labels.json`) across all seven predictive architectures.",
-        "Validation-locked probability fusion (`w_RF=0.618031`, `w_LR=0.316508`, `w_ClinicalBERT=0.04`, `w_BioBERT=0.016993`, `w_XGB=0.008469`) at threshold `0.325`.",
-        "Decoupled BioMistral-7B + QLoRA explanation pipeline generating clinical uses and common side effects strictly from predicted labels.",
-        "FastAPI serving layer (`live_app.py`) with complete empirical audit artifacts (`results/` CSVs, JSON summaries, and `.npy` probability matrices).",
+        "3,058-admission EHR working corpus split into 2,518 training, 270 validation, and 270 held-out test records.",
+        "Fixed 647-label binary multilabel medication vocabulary (`labels.json`) shared across all seven predictive models.",
+        "Validation-locked linear probability ensemble (`w_RF=0.618031`, `w_LR=0.316508`, `w_ClinicalBERT=0.04`, `w_BioBERT=0.016993`, `w_XGB=0.008469`) at decision threshold `0.325`.",
+        "Decoupled BioMistral-7B + QLoRA explanation pipeline generating clinical uses and side effects strictly from predicted medication names.",
+        "FastAPI inference server (`live_app.py`) with complete empirical audit artifacts (`results/` CSVs, JSON summaries, `.npy` probability matrices).",
       ],
       architectureStages: [
-        { label: "EHR Clinical Notes", detail: "3,058 admissions tokenized / TF-IDF vectorized across 647 medication targets", layer: "Data" },
+        { label: "EHR Clinical Notes", detail: "3,058 admissions tokenized / TF-IDF vectorized across 647 medication labels", layer: "Data" },
         { label: "7-Model Bank", detail: "LR, Random Forest, XGBoost, BiLSTM, ClinicalBERT, BioBERT, BioMistral", layer: "AI / Engine" },
         { label: "Locked Weighted Ensemble", detail: "Continuous probability fusion + t = 0.325 threshold calibration", layer: "AI / Engine" },
         { label: "FastAPI + BioMistral QLoRA", detail: "live_app.py inference + decoupled patient-friendly medication descriptions", layer: "API" },
       ],
       workflowSteps: [
-        "Preprocess discharge notes and map targets to the fixed 647-label binary vocabulary.",
-        "Generate per-label probability matrices independently for all seven models on validation and test splits.",
-        "Search and lock ensemble weights on the 270-case validation partition without touching held-out test labels.",
-        "Apply locked threshold `t = 0.325` to output final recommended medications.",
-        "Pass predicted medication names to the decoupled BioMistral-7B QLoRA adapter / knowledge store to attach plain-language clinical explanations.",
+        "Preprocess EHR discharge notes and map ground truth to the fixed 647-label binary vocabulary.",
+        "Train and extract per-label probability matrices independently across all seven models.",
+        "Optimize and lock ensemble weights on the 270-case validation split prior to thresholding.",
+        "Apply locked threshold `t = 0.325` to output final recommended medication sets.",
+        "Pass predicted medication names to the decoupled BioMistral-7B QLoRA adapter / knowledge store for plain-language explanations.",
       ],
       implementationDetails: [
-        "Saved per-model `.npy` probability matrices under `model_probabilities/` for reproducible ensemble optimization and alignment auditing.",
-        "Stored locked weights (`FINAL_LOCKED_ENSEMBLE.json`), case-level false positive/negative audits, and full comparison tables in `results/`.",
-        "Exposed real-time inference and medication lookup endpoints via FastAPI (`live_app.py`) with strict academic/clinical disclaimer boundaries.",
+        "Saved per-model `.npy` probability matrices under `model_probabilities/` for reproducible weight search and alignment audits.",
+        "Stored locked weights (`FINAL_LOCKED_ENSEMBLE.json`), case-level false positive/negative audits, and comparison tables in `results/`.",
+        "Includes explicit academic research prototype disclaimer clarifying outputs do not replace physician judgment.",
       ],
       challengesAndDecisions: [
         {
           challenge: "Preventing generative LLM hallucinations from altering clinical medication predictions.",
-          decision: "Decoupled BioMistral-7B QLoRA (`checkpoint-58`) from the scoring stage so it receives only already-thresholded medication names and never modifies probability scores.",
+          decision: "Decoupled BioMistral-7B QLoRA (`checkpoint-58`) from the scoring stage so it receives only thresholded medication names and never modifies probabilities.",
         },
         {
-          challenge: "Combining sparse classical models and dense transformers across 647 imbalanced labels.",
-          decision: "Fused continuous per-label probabilities via validation-locked linear weights prior to applying a calibrated 0.325 decision boundary.",
+          challenge: "Combining sparse classical models and dense biomedical transformers across 647 imbalanced labels.",
+          decision: "Fused continuous per-label probabilities via validation-locked linear weights before applying the calibrated 0.325 decision boundary.",
         },
       ],
       outcomes: [
         "Logistic Regression achieved the highest individual validation Micro-F1 of 95.15% (Jaccard 90.75%), followed by BioBERT (94.83%) and BiLSTM (94.48%).",
-        "Produced fully auditable case-level predictions, error breakdowns, and patient-friendly descriptions for all 647 medications.",
+        "Delivered an auditable academic research prototype with full model comparison matrices and patient-friendly explanations.",
       ],
       metrics: [
         { label: "Top Single Model", value: "95.15%", context: "Logistic Regression Validation Micro-F1" },
@@ -256,17 +262,18 @@ export const projects: Project[] = [
   {
     slug: "autonova-lead-generation",
     repoName: "Lead-Generation-System",
-    title: "AutoNova Lead Engine",
-    subtitle: "AI-Powered B2B Lead Discovery, Verification & Outreach Pipeline",
+    title: "AutoNova Lead & Outreach Platform",
+    subtitle: "Automated B2B Lead Discovery, Verification & n8n Campaign System",
     shortDescription:
-      "End-to-end B2B lead generation system combining ICP-driven company discovery, multi-source scraping, Hunter/Abstract/Numverify verification, confidence scoring, and timezone-aware email scheduling.",
+      "End-to-end B2B automation suite combining a FastAPI lead discovery and verification pipeline with a React + Express n8n outreach console.",
     category: "Automation",
-    categories: ["Automation", "Full Stack Development", "Backend Development", "Artificial Intelligence"],
+    categories: ["Automation", "Software Engineering", "Full-Stack Development"],
     projectType: "Automation Pipeline",
     featured: true,
     featuredOrder: 3,
     year: "2026",
     status: "Completed",
+    cardTechnologies: ["Python", "FastAPI", "React", "n8n"],
     technologies: [
       "Python",
       "FastAPI",
@@ -276,64 +283,176 @@ export const projects: Project[] = [
       "APScheduler",
       "OpenAI API",
       "React",
-      "Vite",
-      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "n8n",
+      "Google Sheets API",
       "Docker",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/Lead-Generation-System",
+    secondaryRepos: [
+      {
+        label: "Outreach Dashboard & n8n Console Repo",
+        url: "https://github.com/Vinay-Yadav-07/AI-Powered-Cold-Email-Outreach-System-Autonova",
+      },
+    ],
     visualTheme: {
       accent: "cyan",
-      diagramType: "pipeline",
-      badge: "Internship • AutoNova",
+      badge: "Internship · AutoNova",
+      domainLabel: "Automation & Backend Systems",
     },
     caseStudy: {
       overview:
-        "AutoNova Lead Engine is a full-stack B2B lead generation, enrichment, and outreach automation platform developed alongside my internship work at AutoNova AI Automation Agency. It automates company discovery from Ideal Customer Profiles (ICP), extracts decision-maker contacts, verifies deliverability across external APIs, computes lead confidence scores, and schedules timezone-safe outreach.",
+        "Developed during my AI Automation Internship at AutoNova AI Automation Agency, this unified system spans two complementary modules across GitHub: (1) a Python/FastAPI Lead Discovery, Enrichment & Verification Engine (`Lead-Generation-System`) and (2) a React 19 + Express Cold-Email Outreach & n8n Monitoring Console (`AI-Powered-Cold-Email-Outreach-System-Autonova`).",
       problemStatement:
-        "Manual B2B prospecting requires stitching together company directories, website scraping, email/phone verification, and timezone-compliant follow-ups—leading to stale spreadsheets and high bounce rates.",
+        "B2B prospecting requires coordinating ICP company discovery, website scraping, multi-provider contact verification, confidence scoring, bulk CSV onboarding, and n8n cold-email sequences without data loss or manual spreadsheet errors.",
       objective:
-        "Build a modular, append-only pipeline that takes structured ICP criteria and delivers verified, scored leads ready for personalized cold outreach through a unified dashboard.",
+        "Build modular backend services and operational dashboards that automate lead discovery, verify contact deliverability, score lead quality, and coordinate timezone-safe cold outreach.",
       proposedSolution:
-        "Architected a FastAPI + SQLAlchemy backend organized into clean discovery, parsing, enrichment, verification, scoring, and scheduling services, paired with a React + Vite + Tailwind SPA dashboard and multi-stage Docker deployment.",
+        "Split the architecture cleanly into a FastAPI + SQLAlchemy discovery/verification pipeline (Docker-ready) and an Express + React 19 campaign console backed by Google Sheets persistence and n8n webhook triggers.",
       keyFeatures: [
-        "ICP-driven company discovery (`config/icp.json`) targeting specific industries, geographies, and employee bands.",
-        "Append-only discovery runs that preserve existing company, lead, and outreach audit records.",
-        "Automated extraction from company websites plus specialized parsers (`tracxn_scraper.py`, `inc42_parser.py`).",
-        "Contact verification pipeline integrating Hunter.io, Abstract API, and Numverify with confidence scoring (`confidence_scorer.py`).",
-        "APScheduler-based campaign sending constrained to recipient business hours via `timezone_lookup.py`, with automatic dry-run simulation when SMTP credentials are absent.",
-        "Granular single and filtered bulk deletion with cascade cleanup and confirmation counts.",
+        "Module 1 (Lead Discovery & Verification): ICP-driven company search (`config/icp.json`), website & directory parsing (`BeautifulSoup4`, `tracxn_scraper.py`, `inc42_parser.py`), Hunter.io / Abstract API / Numverify contact verification, and lead confidence scoring.",
+        "Module 1 (Scheduled Outreach): APScheduler campaign delivery constrained to recipient business hours via `timezone_lookup.py`, with safe dry-run simulation when SMTP credentials are absent.",
+        "Module 1 (Safe Data Controls): Append-only discovery runs plus single and filtered bulk deletion with cascade cleanup.",
+        "Module 2 (Outreach Console): React 19 + Recharts + TanStack Query dashboard for analytics, sequence tracking, activity logs, and unsubscribes.",
+        "Module 2 (CSV & n8n Sync): Bulk CSV validation (`csv-parse` + `multer`), Google Sheets persistence, and automatic n8n webhook triggers (`N8N_WEBHOOK_URL`).",
       ],
       architectureStages: [
-        { label: "React + Vite Dashboard", detail: "Companies, Leads, ICP Config, Pipeline Status, Lead Detail & CSV Export", layer: "Client" },
-        { label: "FastAPI Service Layer", detail: "REST endpoints, static SPA serving, Pydantic ICP & Lead schemas", layer: "API" },
-        { label: "Discovery & AI Services", detail: "BS4 scrapers, OpenAI email writer, Hunter/Abstract/Numverify verification, APScheduler", layer: "AI / Engine" },
-        { label: "SQLAlchemy + SQLite", detail: "Company, Lead, Evidence, and OutreachLog relational models", layer: "Data" },
+        { label: "React Operational UIs", detail: "Lead Pipeline SPA (Vite) + Outreach Analytics Console (Recharts & TanStack Query)", layer: "Client" },
+        { label: "FastAPI & Express APIs", detail: "Python scraping/verification endpoints + Node/Express CSV, auth & webhook server", layer: "API" },
+        { label: "Enrichment & n8n Engine", detail: "BS4 scrapers, OpenAI email writer, Hunter/Abstract/Numverify, APScheduler, n8n", layer: "AI / Engine" },
+        { label: "SQLite & Google Sheets", detail: "SQLAlchemy relational tables (Company, Lead, Evidence, OutreachLog) + Sheets sync", layer: "Data" },
       ],
       workflowSteps: [
-        "Load Ideal Customer Profile rules (`config/icp.json` or dashboard ICP config).",
-        "Run company discovery (`ddgs` search + directory parsers) and resolve corporate domains.",
-        "Crawl company pages to extract decision-makers, emails, and evidence snippets.",
-        "Verify email and phone validity via Hunter.io, Abstract API, and Numverify and compute a lead confidence score.",
-        "Generate personalized cold emails via OpenAI API (`email_writer.py`) and dispatch during recipient business hours.",
+        "Load Ideal Customer Profile criteria (`config/icp.json`) and discover target companies across search and startup directories.",
+        "Crawl corporate pages to extract decision-makers, emails, and supporting evidence into SQLite.",
+        "Validate emails and phone numbers via Hunter.io, Abstract API, and Numverify, then compute a lead confidence score.",
+        "Import or sync qualified leads via CSV/Google Sheets and trigger automated n8n outreach webhooks or APScheduler sequences.",
+        "Monitor campaign analytics, sequence logs, and unsubscribes through the password-protected dashboard.",
       ],
       implementationDetails: [
-        "Multi-stage `Dockerfile` compiling the React/Vite bundle in Node 20 and serving it cleanly from FastAPI on Python 3.11.",
-        "Comprehensive system documentation in `docs/` (`architecture.md`, `api_contract.md`, `database_schema.md`, `pipeline_design.md`).",
-        "Render Blueprint (`render.yaml`) configured for zero-friction cloud deployment.",
+        "Multi-stage `Dockerfile` and `render.yaml` Blueprint for containerizing the FastAPI + React lead engine.",
+        "Detailed engineering docs in `docs/` (`architecture.md`, `api_contract.md`, `database_schema.md`, `pipeline_design.md`).",
+        "Constant-time (`crypto.timingSafeEqual`) dashboard credential checks and security headers in the Express outreach server.",
       ],
       challengesAndDecisions: [
         {
-          challenge: "Testing outbound campaign scheduling safely without spamming real prospects.",
-          decision: "Built an automatic dry-run simulation mode in `outreach.py` whenever SMTP environment variables are omitted, logging full campaign telemetry without sending emails.",
+          challenge: "Testing outbound email workflows safely without sending live emails during development.",
+          decision: "Implemented an automatic dry-run simulation mode in `outreach.py` whenever SMTP credentials are unset, preserving full pipeline telemetry.",
         },
         {
-          challenge: "Preventing duplicate discovery runs from clobbering curated lead statuses.",
-          decision: "Designed an append-only pipeline keyed on company/contact identity while providing explicit cascade-safe single and filtered bulk deletion controls.",
+          challenge: "Keeping automated n8n workflows and human operators synchronized on lead state.",
+          decision: "Connected the Express dashboard directly to Google Sheets via service-account auth and fired outbound n8n webhooks on new lead imports.",
         },
       ],
       outcomes: [
-        "Delivered a documented, Docker-ready full-stack lead pipeline unifying discovery, verification, scoring, and outreach.",
-        "Directly supported AutoNova's B2B automation workflow requirements across Python, FastAPI, and React.",
+        "Delivered two complementary repositories covering the full B2B automation lifecycle from scraping and verification to n8n outreach monitoring.",
+      ],
+    },
+  },
+  {
+    slug: "playagain",
+    repoName: "Play_Again",
+    title: "PlayAgain",
+    subtitle: "Peer-to-Peer Campus Sports Equipment Exchange",
+    shortDescription:
+      "Full-stack TypeScript marketplace for students to buy, swap, or rent sports gear with JWT auth, Prisma ORM, and 21 Supertest API tests.",
+    category: "Full-Stack Development",
+    categories: ["Full-Stack Development", "Software Engineering"],
+    projectType: "Full-Stack Web App",
+    featured: true,
+    featuredOrder: 4,
+    year: "2026",
+    status: "Completed",
+    cardTechnologies: ["React", "TypeScript", "Express.js", "Prisma"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "Prisma",
+      "SQLite",
+      "Zod",
+      "Vitest",
+    ],
+    githubUrl: "https://github.com/Vinay-Yadav-07/Play_Again",
+    screenshots: [
+      {
+        src: "/images/projects/playagain/01_landing_page.png",
+        alt: "PlayAgain landing page hero and categories",
+        caption: "Landing page with campus circular-reuse value proposition",
+      },
+      {
+        src: "/images/projects/playagain/03_marketplace_browse.png",
+        alt: "PlayAgain marketplace browse and filtering interface",
+        caption: "Marketplace grid with sport, condition, and transaction-type filters",
+      },
+      {
+        src: "/images/projects/playagain/07_listing_detail_page.png",
+        alt: "PlayAgain equipment listing detail page",
+        caption: "Equipment detail view with campus pickup location and enquiry actions",
+      },
+      {
+        src: "/images/projects/playagain/09_authenticated_dashboard.png",
+        alt: "PlayAgain authenticated user dashboard",
+        caption: "Authenticated seller/buyer dashboard managing listings and enquiries",
+      },
+      {
+        src: "/images/projects/playagain/12_live_analytics_and_database_metrics.png",
+        alt: "PlayAgain live analytics and database metrics",
+        caption: "Live SQLite analytics dashboard",
+      },
+    ],
+    visualTheme: {
+      accent: "emerald",
+      badge: "TypeScript Full-Stack",
+      domainLabel: "Full-Stack Marketplace",
+    },
+    caseStudy: {
+      overview:
+        "PlayAgain is an end-to-end TypeScript peer-to-peer marketplace built so university students can buy, swap, or rent pre-owned sports gear safely at designated campus handover zones rather than buying costly retail equipment.",
+      problemStatement:
+        "College athletes often pay steep retail prices for temporary gear needs while existing general classifieds lack campus-specific safety handovers, swap/rent workflows, and structured condition grading.",
+      objective:
+        "Build a production-structured full-stack TypeScript web application with strong input validation, authorization guards, image upload security, and automated integration test coverage.",
+      proposedSolution:
+        "Built a unified React 18 + Vite + Tailwind frontend and Express + TypeScript + Prisma (SQLite) backend featuring Zod schema validation, JWT authentication, Helmet security headers, rate limiting, and Multer file checks.",
+      keyFeatures: [
+        "Multi-mode listings supporting fixed-price sale, direct gear-for-gear swap, and short-term rental.",
+        "Live marketplace filtering by sport, transaction mode, condition, price range, search query, and sort order.",
+        "Protected buyer-to-seller enquiry workflow preventing self-enquiries and enquiries on reserved/completed gear.",
+        "Authenticated dashboard for listing status toggles, saved favourites, and received/sent enquiry tracking.",
+        "Dedicated campus handover safety guides, sport-specific inspection checklists, and live database analytics page.",
+      ],
+      architectureStages: [
+        { label: "React 18 + TS Client", detail: "10 pages, AuthContext/ToastContext, typed API client with JWT interceptor", layer: "Client" },
+        { label: "Express + Zod API", detail: "7 route modules, auth guard, Helmet headers, auth rate limiting, Multer 5MB MIME filter", layer: "API" },
+        { label: "Prisma ORM + SQLite", detail: "Relational User, Listing, Favourite, Enquiry, and Report models with deterministic seed", layer: "Data" },
+      ],
+      workflowSteps: [
+        "Users register or sign in via JWT (`bcryptjs` 10-round hashing) with rate-limited `/api/auth` endpoints.",
+        "Sellers publish gear listings with campus pickup zones (`pickupArea`) and validated image uploads.",
+        "Buyers filter marketplace listings, save favourites, and submit purchase/swap/rental enquiries.",
+        "Backend authorization middleware enforces ownership on edits/deletes and prevents invalid enquiry state transitions.",
+      ],
+      implementationDetails: [
+        "21 automated integration tests (`server/tests/api.test.ts`) using Vitest and Supertest validating auth, cross-user authorization, favourites persistence, and enquiry edge cases.",
+        "Restricted handover locations to public university landmarks (SAC desks, sports pavilions) to protect student privacy.",
+      ],
+      challengesAndDecisions: [
+        {
+          challenge: "Preventing unauthorized listing mutations and invalid buyer-seller enquiry states.",
+          decision: "Enforced server-side ownership checks and listing availability guards in Express routes, verified by 21 Supertest integration scenarios.",
+        },
+      ],
+      outcomes: [
+        "Passed all 21 automated Vitest + Supertest integration tests and compiled cleanly into `dist/` and `dist-server/`.",
+      ],
+      metrics: [
+        { label: "Integration Tests", value: "21 / 21", context: "Vitest + Supertest API suite" },
+        { label: "API Route Modules", value: "7", context: "Auth, Listings, Enquiries, Analytics..." },
       ],
     },
   },
@@ -343,14 +462,15 @@ export const projects: Project[] = [
     title: "UdyamSaarthi",
     subtitle: "AI Scheme Matching & Channel Partner Locator (SIH 2026)",
     shortDescription:
-      "Full-stack civic-tech platform for Smart India Hackathon (SIH26092) matching marginalized entrepreneurs to NSFDC schemes with transparent explainability, EMI math, bilingual EN/HI UI, and Leaflet partner mapping.",
-    category: "Full Stack Development",
-    categories: ["Full Stack Development", "Artificial Intelligence", "Backend Development"],
+      "Full-stack platform (SIH26092) matching entrepreneurs to government schemes with rule-based ranking, EMI math, and bilingual Leaflet maps.",
+    category: "Full-Stack Development",
+    categories: ["Full-Stack Development", "Data Science", "Artificial Intelligence"],
     projectType: "Full-Stack AI System",
     featured: true,
-    featuredOrder: 4,
+    featuredOrder: 5,
     year: "2026",
     status: "Completed",
+    cardTechnologies: ["React", "FastAPI", "SQLite", "Pandas"],
     technologies: [
       "React",
       "Vite",
@@ -367,8 +487,8 @@ export const projects: Project[] = [
       "https://github.com/Vinay-Yadav-07/UdyamSaarthi-AI-Driven-Scheme-Matching-for-Marginalized-Entrepreneurs",
     visualTheme: {
       accent: "emerald",
-      diagramType: "civic",
-      badge: "SIH26092 • Civic-Tech AI",
+      badge: "SIH26092 · Civic-Tech",
+      domainLabel: "Full-Stack & Data Platform",
     },
     caseStudy: {
       overview:
@@ -419,124 +539,20 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "playagain",
-    repoName: "Play_Again",
-    title: "PlayAgain",
-    subtitle: "Peer-to-Peer Campus Sports Equipment Exchange",
-    shortDescription:
-      "TypeScript full-stack marketplace enabling college students to buy, swap, or rent pre-owned sports gear with campus handover safety workflows, JWT auth, Prisma/SQLite persistence, and 21 Supertest API tests.",
-    category: "Full Stack Development",
-    categories: ["Full Stack Development", "Backend Development"],
-    projectType: "Full-Stack Web App",
-    featured: true,
-    featuredOrder: 5,
-    year: "2026",
-    status: "Completed",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "Express.js",
-      "Prisma",
-      "SQLite",
-      "Zod",
-      "Vitest",
-    ],
-    githubUrl: "https://github.com/Vinay-Yadav-07/Play_Again",
-    screenshots: [
-      {
-        src: "/images/projects/playagain/01_landing_page.png",
-        alt: "PlayAgain landing page hero and categories",
-        caption: "Landing page with campus circular-reuse value proposition",
-      },
-      {
-        src: "/images/projects/playagain/03_marketplace_browse.png",
-        alt: "PlayAgain marketplace browse and filtering interface",
-        caption: "Marketplace grid with sport, condition, and transaction-type filters",
-      },
-      {
-        src: "/images/projects/playagain/07_listing_detail_page.png",
-        alt: "PlayAgain equipment listing detail page",
-        caption: "Equipment detail view with campus pickup location and enquiry actions",
-      },
-      {
-        src: "/images/projects/playagain/09_authenticated_dashboard.png",
-        alt: "PlayAgain authenticated user dashboard",
-        caption: "Authenticated seller/buyer dashboard managing listings and enquiries",
-      },
-      {
-        src: "/images/projects/playagain/12_live_analytics_and_database_metrics.png",
-        alt: "PlayAgain live analytics and database metrics",
-        caption: "Live SQLite analytics dashboard",
-      },
-    ],
-    visualTheme: {
-      accent: "emerald",
-      diagramType: "marketplace",
-      badge: "TypeScript Full-Stack",
-    },
-    caseStudy: {
-      overview:
-        "PlayAgain is an end-to-end TypeScript peer-to-peer marketplace built so university students can buy, swap, or rent pre-owned sports gear safely at designated campus handover zones rather than buying costly retail equipment.",
-      problemStatement:
-        "College athletes often pay steep retail prices for temporary gear needs while existing general classifieds lack campus-specific safety handovers, swap/rent workflows, and structured condition grading.",
-      objective:
-        "Build a production-structured full-stack TypeScript web application with strong input validation, authorization guards, image upload security, and automated integration test coverage.",
-      proposedSolution:
-        "Built a unified React 18 + Vite + Tailwind frontend and Express + TypeScript + Prisma (SQLite) backend featuring Zod schema validation, JWT authentication, Helmet security headers, rate limiting, and Multer file checks.",
-      keyFeatures: [
-        "Multi-mode listings supporting fixed-price sale, direct gear-for-gear swap, and short-term rental.",
-        "Live marketplace filtering by sport, transaction mode, condition, price range, search query, and sort order.",
-        "Protected buyer-to-seller enquiry workflow preventing self-enquiries and enquiries on reserved/completed gear.",
-        "Authenticated dashboard for listing status toggles, saved favourites, and received/sent enquiry tracking.",
-        "Dedicated campus handover safety guides, sport-specific inspection checklists, and live database analytics page.",
-      ],
-      architectureStages: [
-        { label: "React 18 + TS Client", detail: "10 pages, AuthContext/ToastContext, typed API client with JWT interceptor", layer: "Client" },
-        { label: "Express + Zod API", detail: "7 route modules, auth guard, Helmet headers, auth rate limiting, Multer 5MB MIME filter", layer: "API" },
-        { label: "Prisma ORM + SQLite", detail: "Relational User, Listing, Favourite, Enquiry, and Report models with deterministic seed", layer: "Data" },
-      ],
-      workflowSteps: [
-        "Users register or sign in via JWT (`bcryptjs` 10-round hashing) with rate-limited `/api/auth` endpoints.",
-        "Sellers publish gear listings with campus pickup zones (`pickupArea`) and validated image uploads.",
-        "Buyers filter marketplace listings, save favourites, and submit purchase/swap/rental enquiries.",
-        "Backend authorization middleware enforces ownership on edits/deletes and prevents invalid enquiry state transitions.",
-      ],
-      implementationDetails: [
-        "21 automated integration tests (`server/tests/api.test.ts`) using Vitest and Supertest validating auth, cross-user authorization, favourites persistence, and enquiry edge cases.",
-        "Restricted handover locations to public university landmarks (SAC desks, sports pavilions) to protect student privacy.",
-      ],
-      challengesAndDecisions: [
-        {
-          challenge: "Preventing unauthorized listing mutations and invalid buyer-seller enquiry states.",
-          decision: "Enforced server-side ownership checks and listing availability guards in Express routes, verified by 21 Supertest integration scenarios.",
-        },
-      ],
-      outcomes: [
-        "Passed all 21 automated Vitest + Supertest integration tests and compiled cleanly into `dist/` and `dist-server/`.",
-      ],
-      metrics: [
-        { label: "Integration Tests", value: "21 / 21", context: "Vitest + Supertest API suite" },
-        { label: "API Route Modules", value: "7", context: "Auth, Listings, Enquiries, Analytics..." },
-      ],
-    },
-  },
-  {
     slug: "wanderlust",
     repoName: "WanderlustProject",
     title: "Wanderlust",
     subtitle: "Full-Stack Travel Stay & Geolocation Listing Platform",
     shortDescription:
-      "MVC travel accommodation platform built with Node.js, Express 5, MongoDB Atlas, Passport.js authentication, Mapbox geocoding, Cloudinary media storage, and Joi schema validation.",
-    category: "Full Stack Development",
-    categories: ["Full Stack Development", "Backend Development"],
+      "MVC travel listing web app built with Node.js, Express 5, MongoDB, Passport.js authentication, Mapbox geocoding, and Cloudinary.",
+    category: "Full-Stack Development",
+    categories: ["Full-Stack Development", "Software Engineering"],
     projectType: "Full-Stack Web App",
     featured: true,
     featuredOrder: 6,
     year: "2026",
     status: "Completed",
+    cardTechnologies: ["Node.js", "Express.js", "MongoDB", "Mapbox"],
     technologies: [
       "Node.js",
       "Express.js",
@@ -551,8 +567,8 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Vinay-Yadav-07/WanderlustProject",
     visualTheme: {
       accent: "amber",
-      diagramType: "marketplace",
       badge: "Node.js + MongoDB MVC",
+      domainLabel: "MVC Web Architecture",
     },
     caseStudy: {
       overview:
@@ -597,89 +613,19 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "autonova-outreach-dashboard",
-    repoName: "AI-Powered-Cold-Email-Outreach-System-Autonova",
-    title: "AutoNova Outreach Dashboard",
-    subtitle: "Cold Email Analytics, CSV Pipeline & n8n Webhook Console",
-    shortDescription:
-      "Full-stack outreach operations dashboard built with React 19, Recharts, TanStack Query, and Express—featuring bulk CSV imports, Google Sheets persistence, sequence analytics, and n8n webhook triggers.",
-    category: "Automation",
-    categories: ["Automation", "Full Stack Development", "Backend Development"],
-    projectType: "Full-Stack Web App",
-    featured: false,
-    year: "2026",
-    status: "Completed",
-    technologies: [
-      "React 19",
-      "JavaScript",
-      "Tailwind CSS",
-      "TanStack Query",
-      "Recharts",
-      "Node.js",
-      "Express.js",
-      "n8n",
-      "Google Sheets API",
-    ],
-    githubUrl: "https://github.com/Vinay-Yadav-07/AI-Powered-Cold-Email-Outreach-System-Autonova",
-    visualTheme: {
-      accent: "cyan",
-      diagramType: "outreach",
-      badge: "n8n + Google Sheets",
-    },
-    caseStudy: {
-      overview:
-        "A unified operations dashboard for monitoring and managing AutoNova's cold-email outreach campaigns. It pairs an Express API connected to Google Sheets and n8n webhooks with a React 19 + Recharts analytics frontend.",
-      problemStatement:
-        "Operating automated n8n cold-email workflows directly over raw spreadsheets makes lead inspection, bulk CSV validation, sequence debugging, and unsubscribe tracking error-prone.",
-      objective:
-        "Provide a single password-protected web console to inspect outreach KPIs, import validated lead batches, monitor sequence logs, and trigger n8n automations reliably.",
-      proposedSolution:
-        "Built a unified Express backend serving a React 19 + Vite SPA (`render.yaml` single-service deployment) backed by Google Sheets service-account persistence and outbound n8n webhook triggers.",
-      keyFeatures: [
-        "Campaign dashboard with Recharts visualizations, sequence tracking, activity logs, and unsubscribe management.",
-        "Bulk CSV importer (`csv-parse` + `multer`) with header validation and downloadable template.",
-        "Real-time Google Sheets sync (`google-spreadsheet` + `google-auth-library`) as lightweight operational storage.",
-        "Automatic n8n webhook dispatch (`N8N_WEBHOOK_URL`) when new leads or bulk imports arrive.",
-        "Constant-time (`crypto.timingSafeEqual`) dashboard auth and security response headers.",
-      ],
-      architectureStages: [
-        { label: "React 19 + Recharts SPA", detail: "Dashboard, Leads, Sequences, Logs, Analytics, Unsubscribes, LeadDetailDrawer", layer: "Client" },
-        { label: "Express API Server", detail: "Controllers for leads, analytics, stats, sequences, logs & CSV imports", layer: "API" },
-        { label: "Google Sheets + n8n", detail: "Service-account sheet persistence & webhook automation triggers", layer: "Data" },
-      ],
-      workflowSteps: [
-        "Operators authenticate via protected dashboard credentials (`crypto.timingSafeEqual`).",
-        "Users upload lead CSVs or add individual leads; the backend validates required headers and appends rows to Google Sheets.",
-        "Express dispatches webhook payloads to n8n to initiate automated outreach sequences and logs status updates.",
-      ],
-      implementationDetails: [
-        "Single-service production build (`npm run build`) compiling the React frontend and serving `frontend/dist` directly from Express.",
-        "TanStack Query hooks (`useApi.js`) managing data synchronization and filter state across 6 operational pages.",
-      ],
-      challengesAndDecisions: [
-        {
-          challenge: "Allowing non-technical operators to inspect and edit the same data consumed by n8n workflows.",
-          decision: "Used Google Sheets via official service-account APIs as the shared operational datastore while enforcing strict schema validation in Express.",
-        },
-      ],
-      outcomes: [
-        "Unified AutoNova's outreach telemetry, CSV ingestion, and n8n workflow triggers into one Render-deployable web application.",
-      ],
-    },
-  },
-  {
     slug: "gymguard",
     repoName: "GymGuard-Injury_Risk_Prediction_System",
     title: "GymGuard",
     subtitle: "Bayesian Network Workout Injury Risk Prediction System",
     shortDescription:
-      "Probabilistic ML web app using a Directed Acyclic Graph (pgmpy Variable Elimination) over biometric and workout intensity metrics to predict injury risk tiers and suggest tailored recovery plans.",
+      "Probabilistic ML web app using a pgmpy Bayesian Network over biometric and intensity metrics to assess injury risk and recovery plans.",
     category: "Machine Learning",
-    categories: ["Machine Learning", "Data Science", "Full Stack Development"],
+    categories: ["Machine Learning", "Data Science", "Full-Stack Development"],
     projectType: "ML / Research System",
     featured: false,
     year: "2026",
     status: "Completed",
+    cardTechnologies: ["Python", "Flask", "pgmpy", "Scikit-learn"],
     technologies: [
       "Python",
       "Flask",
@@ -701,8 +647,8 @@ export const projects: Project[] = [
     ],
     visualTheme: {
       accent: "indigo",
-      diagramType: "pgm",
-      badge: "Bayesian Network (pgmpy)",
+      badge: "Bayesian Network",
+      domainLabel: "Probabilistic ML & Analytics",
     },
     caseStudy: {
       overview:
@@ -749,13 +695,14 @@ export const projects: Project[] = [
     title: "MedDiag AI",
     subtitle: "Bayesian Network Diagnosis & HMM Illness Progression Forecaster",
     shortDescription:
-      "Probabilistic medical diagnostic web app combining a pgmpy Bayesian Network for instant symptom-based disease inference with a Hidden Markov Model (Viterbi/Forward) for day-by-day illness stage tracking.",
+      "Diagnostic ML web app pairing a Bayesian Network for symptom inference with a Hidden Markov Model for multi-day stage forecasting.",
     category: "Machine Learning",
-    categories: ["Machine Learning", "Artificial Intelligence", "Backend Development"],
+    categories: ["Machine Learning", "Data Science", "Artificial Intelligence"],
     projectType: "ML / Research System",
     featured: false,
     year: "2026",
     status: "Completed",
+    cardTechnologies: ["Python", "Flask", "pgmpy", "hmmlearn"],
     technologies: [
       "Python",
       "Flask",
@@ -769,8 +716,8 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Vinay-Yadav-07/Disease-Diagnosis-System",
     visualTheme: {
       accent: "violet",
-      diagramType: "pgm",
       badge: "Bayesian + HMM",
+      domainLabel: "Probabilistic Graphical Models",
     },
     caseStudy: {
       overview:
@@ -817,13 +764,14 @@ export const projects: Project[] = [
     title: "FuzzyMind",
     subtitle: "Mamdani Fuzzy Inference System for Sentiment Scoring",
     shortDescription:
-      "Soft computing sentiment engine built with scikit-fuzzy using 15 expert rules, triangular membership functions, centroid defuzzification, 3D control surfaces, and Streamlit/Gradio/HTML interfaces.",
+      "15-rule Mamdani Fuzzy Inference engine scoring review sentiment with 3D control surfaces and Streamlit, Gradio, and HTML UIs.",
     category: "Data Science",
     categories: ["Data Science", "Artificial Intelligence"],
     projectType: "ML / Research System",
     featured: false,
     year: "2026",
     status: "Completed",
+    cardTechnologies: ["Python", "scikit-fuzzy", "Pandas", "Streamlit"],
     technologies: [
       "Python",
       "scikit-fuzzy",
@@ -838,8 +786,8 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Vinay-Yadav-07/FuzzyMind-Fuzzy-Logic-Sentiment-Analysis",
     visualTheme: {
       accent: "amber",
-      diagramType: "fuzzy",
       badge: "Mamdani Fuzzy FIS",
+      domainLabel: "Data Analysis & Soft Computing",
     },
     caseStudy: {
       overview:
@@ -884,15 +832,16 @@ export const projects: Project[] = [
     slug: "sky-snap-essence",
     repoName: "Sky-Snap-Essence",
     title: "Sky Snap Essence",
-    subtitle: "Cloud Photo Gallery with Quota Tracking & Edge AI Tagging",
+    subtitle: "Cloud Photo Gallery with Quota Tracking & Edge Functions",
     shortDescription:
-      "Deployed React + TypeScript + Supabase cloud photo gallery with per-user 500MB storage quota enforcement, private share links, birthday reminders, and OpenAI gpt-4o-mini Supabase Edge Function tagging.",
-    category: "Full Stack Development",
-    categories: ["Full Stack Development", "Artificial Intelligence"],
+      "Deployed React + TypeScript + Supabase cloud photo gallery with 500MB per-user quota guards, shareable links, and Edge Function AI tagging.",
+    category: "Full-Stack Development",
+    categories: ["Full-Stack Development", "Software Engineering", "Artificial Intelligence"],
     projectType: "Full-Stack Web App",
     featured: false,
     year: "2026",
     status: "Deployed",
+    cardTechnologies: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
     technologies: [
       "React",
       "TypeScript",
@@ -906,8 +855,8 @@ export const projects: Project[] = [
     liveUrl: "https://cc-sable-seven.vercel.app",
     visualTheme: {
       accent: "cyan",
-      diagramType: "cloud",
-      badge: "Live on Vercel",
+      badge: "Deployed on Vercel",
+      domainLabel: "Cloud Full-Stack App",
     },
     caseStudy: {
       overview:
@@ -949,72 +898,6 @@ export const projects: Project[] = [
       ],
     },
   },
-  {
-    slug: "ai-study-planner",
-    repoName: "AI-Study-Planner",
-    title: "AI Study Planner",
-    subtitle: "Prisma Data Architecture & Next.js 15 Study Planning Scaffold",
-    shortDescription:
-      "In-progress Next.js 15 + React 19 + Prisma (SQLite) study planner featuring a relational schema for multi-day study plans, checklists, study sessions, calendar events, file uploads, and chat threads.",
-    category: "Full Stack Development",
-    categories: ["Full Stack Development", "Backend Development"],
-    projectType: "Architecture Prototype",
-    featured: false,
-    year: "2026",
-    status: "In Progress",
-    technologies: [
-      "Next.js",
-      "React 19",
-      "TypeScript",
-      "Prisma",
-      "SQLite",
-      "Tailwind CSS",
-      "Zod",
-    ],
-    githubUrl: "https://github.com/Vinay-Yadav-07/AI-Study-Planner",
-    visualTheme: {
-      accent: "indigo",
-      diagramType: "schema",
-      badge: "In Progress • Schema & Scaffold",
-    },
-    caseStudy: {
-      overview:
-        "AI Study Planner is an early-stage Next.js 15 + TypeScript + Prisma project designed to organize multi-day exam preparation, session tracking, and AI study assistance. Currently, the repository contains the relational Prisma/SQLite database schema, initial migration, and configured Next.js 15 + Tailwind v4 frontend dependencies.",
-      problemStatement:
-        "Students preparing across multiple subjects need unified tracking of daily syllabus checklists, timed study sessions, uploaded study material, and contextual Q&A threads.",
-      objective:
-        "Establish a normalized relational data model and modern Next.js TypeScript foundation before implementing API routes and UI workflows.",
-      proposedSolution:
-        "Modeled core entities in `prisma/schema.prisma` (`User`, `StudyPlan`, `PlanDay`, `ChecklistItem`, `StudySession`, `Event`, `UploadedFile`, `ChatThread`), generated the initial SQLite migration (`20251015073956_init`), and configured the Next.js 15 + React 19 + TanStack Query + Recharts workspace.",
-      keyFeatures: [
-        "Normalized Prisma SQLite schema linking `User` -> `StudyPlan` -> `PlanDay` -> `ChecklistItem`.",
-        "Dedicated models for `StudySession` duration tracking, calendar `Event` scheduling, `UploadedFile` references, and `ChatThread` history.",
-        "Initial Prisma database migration (`prisma/migrations/20251015073956_init`) committed and reproducible.",
-        "Configured Next.js 15.5, React 19, TypeScript, Tailwind CSS v4, Zod, JWT, and Recharts dependencies.",
-      ],
-      architectureStages: [
-        { label: "Next.js 15 + React 19", detail: "App Router scaffold, Geist fonts, Tailwind v4 (UI routes in progress)", layer: "Client" },
-        { label: "Prisma ORM + SQLite", detail: "8-model relational schema & initial migration (dev.db)", layer: "Data" },
-      ],
-      workflowSteps: [
-        "Defined relational data boundaries and cascade delete rules across users, plans, daily checklists, and sessions.",
-        "Applied initial Prisma migration to generate the local SQLite database (`prisma/dev.db`).",
-        "Next planned phase: implement API endpoints for plan generation, session logging, and interactive dashboard views.",
-      ],
-      implementationDetails: [
-        "Honest repository status: `src/app/page.tsx` currently remains at the Next.js starter scaffold while the backend schema and dependency stack are in place.",
-      ],
-      challengesAndDecisions: [
-        {
-          challenge: "Structuring flexible daily syllabus topics alongside strict checklist progress.",
-          decision: "Combined structured JSON fields (`topics`, `practiceQuestions`) on `PlanDay` with normalized relational `ChecklistItem` rows for granular completion tracking.",
-        },
-      ],
-      outcomes: [
-        "Established the relational schema and initial database migration ready for API and UI implementation.",
-      ],
-    },
-  },
 ];
 
 export const featuredProjects = projects
@@ -1026,13 +909,13 @@ export function getProjectBySlug(slug: string): Project | undefined {
 }
 
 export const allProjectCategories: ProjectCategory[] = [
+  "Software Engineering",
+  "Full-Stack Development",
   "Artificial Intelligence",
-  "Full Stack Development",
   "Machine Learning",
   "Deep Learning",
-  "Automation",
-  "Backend Development",
   "Data Science",
+  "Automation",
 ];
 
 export const allProjectTypes: ProjectType[] = [
@@ -1040,5 +923,4 @@ export const allProjectTypes: ProjectType[] = [
   "ML / Research System",
   "Full-Stack Web App",
   "Automation Pipeline",
-  "Architecture Prototype",
 ];

@@ -18,12 +18,12 @@ export function FeaturedProjectsSection() {
                 04 / Featured Projects
               </span>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-                Selected systems &amp; production-grade builds.
+                Selected projects across software, AI &amp; automation.
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
-                Six flagship full-stack, AI, and automation projects audited directly from source
-                code. Explore architecture diagrams, benchmarks, and technical decisions in each
-                case study.
+                Six representative projects spanning full-stack engineering, multi-agent AI,
+                clinical deep learning, and backend automation. Open any case study for full
+                architecture details.
               </p>
             </div>
 

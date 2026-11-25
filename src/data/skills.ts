@@ -1,60 +1,107 @@
-export interface SkillCategory {
+export interface SkillDomain {
   id: string;
   title: string;
-  subtitle: string;
-  items: string[];
+  focus: string;
+  core: string[];
+  additional: string[];
 }
 
-export const skillCategories: SkillCategory[] = [
+export const skillDomains: SkillDomain[] = [
   {
-    id: "languages",
-    title: "Programming Languages",
-    subtitle: "Core implementation & querying languages",
-    items: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "C"],
-  },
-  {
-    id: "frontend",
-    title: "Frontend Development",
-    subtitle: "Modern, accessible web interfaces",
-    items: ["React", "Next.js", "Tailwind CSS", "HTML5", "CSS3"],
-  },
-  {
-    id: "backend",
-    title: "Backend Engineering",
-    subtitle: "APIs, auth & workflow services",
-    items: ["FastAPI", "Node.js", "Express.js", "Flask", "REST APIs", "Prisma"],
-  },
-  {
-    id: "databases",
-    title: "Databases & Vector Stores",
-    subtitle: "Relational, document & semantic storage",
-    items: ["PostgreSQL (pgvector)", "Supabase", "MongoDB", "MySQL", "SQLite", "ChromaDB"],
-  },
-  {
-    id: "ai-ml",
-    title: "AI, NLP & Machine Learning",
-    subtitle: "Agentic RAG, fine-tuning & probabilistic ML",
-    items: [
-      "Retrieval-Augmented Generation",
-      "LangGraph",
-      "Large Language Models",
-      "PyTorch & Transformers",
-      "Prompt Engineering",
-      "Scikit-learn & XGBoost",
-      "BioMistral-7B (QLoRA)",
-      "pgmpy (Bayesian Networks)",
+    id: "software-fullstack",
+    title: "Software Engineering & Full-Stack",
+    focus: "Application development, backend APIs, database design & clean architecture.",
+    core: [
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "C",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "REST APIs",
+    ],
+    additional: [
+      "HTML5 & CSS3",
+      "Tailwind CSS",
+      "MongoDB",
+      "MySQL",
+      "SQLite",
+      "Supabase",
+      "Prisma",
+      "Git & GitHub",
     ],
   },
   {
-    id: "data-automation",
-    title: "Data & Automation",
-    subtitle: "Extraction, validation & workflow orchestration",
-    items: ["Pandas", "NumPy", "Selenium", "n8n", "BeautifulSoup4", "APScheduler"],
+    id: "ai-ml",
+    title: "Artificial Intelligence & Machine Learning",
+    focus: "AI-powered applications, retrieval pipelines, NLP, and model evaluation.",
+    core: [
+      "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
+      "Large Language Models",
+      "Retrieval-Augmented Generation",
+      "LangGraph",
+      "PyTorch",
+      "Transformers",
+      "Scikit-learn",
+      "Prompt Engineering",
+    ],
+    additional: [
+      "LangChain",
+      "ChromaDB",
+      "OpenAI / Gemini / Groq APIs",
+      "XGBoost",
+      "TensorFlow / Keras",
+      "BioMistral-7B (QLoRA)",
+      "pgmpy",
+    ],
   },
   {
-    id: "tools",
-    title: "Developer Tools & Testing",
-    subtitle: "Version control, CI/CD & verification",
-    items: ["Git", "GitHub", "Docker", "pytest", "Vitest", "Playwright", "Streamlit", "VS Code", "Jupyter"],
+    id: "data-science",
+    title: "Data Science & Data Engineering",
+    focus: "Data cleaning, feature engineering, predictive modeling & evaluation.",
+    core: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Data Cleaning & Preprocessing",
+      "Exploratory Data Analysis",
+      "Model Evaluation",
+    ],
+    additional: [
+      "Feature Engineering",
+      "Data Visualization (Matplotlib, Seaborn, Recharts)",
+      "Data Automation Pipelines",
+      "Jupyter Notebook",
+      "Streamlit",
+    ],
+  },
+  {
+    id: "automation-backend",
+    title: "Automation & Backend Systems",
+    focus: "Web automation, structured data extraction, API integrations & workflows.",
+    core: [
+      "Python Automation",
+      "Selenium WebDriver",
+      "FastAPI",
+      "n8n Workflow Automation",
+      "REST APIs",
+      "SQLAlchemy",
+      "SQLite",
+    ],
+    additional: [
+      "BeautifulSoup4",
+      "APScheduler",
+      "External API Integrations",
+      "Docker",
+      "pytest & Vitest",
+    ],
   },
 ];

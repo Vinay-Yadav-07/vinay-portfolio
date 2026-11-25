@@ -6,7 +6,7 @@ export interface EducationItem {
   scoreLabel: string;
   scoreValue: string;
   location: string;
-  notes?: string;
+  highlights: string[];
 }
 
 export interface AchievementItem {
@@ -21,30 +21,15 @@ export const educationList: EducationItem[] = [
   {
     id: "vit",
     institution: "Vidyalankar Institute of Technology, Mumbai",
-    degree: "B.Tech — Information Technology",
+    degree: "Bachelor of Technology — Information Technology",
     period: "2023 – 2027",
     scoreLabel: "CGPI",
-    scoreValue: "9.84 / 10",
+    scoreValue: "9.84",
     location: "Mumbai, India",
-    notes: "Perfect 10.00 SGPA achieved in Semesters II, IV, and VI.",
-  },
-  {
-    id: "vaze",
-    institution: "V G Vaze College, Mulund",
-    degree: "Higher Secondary Certificate (HSC — Maharashtra Board)",
-    period: "2023",
-    scoreLabel: "Score",
-    scoreValue: "70.83%",
-    location: "Mumbai, India",
-  },
-  {
-    id: "padwal",
-    institution: "S B M Padwal School, Thane",
-    degree: "Secondary School Certificate (SSC — Maharashtra Board)",
-    period: "2021",
-    scoreLabel: "Score",
-    scoreValue: "97.60%",
-    location: "Thane, India",
+    highlights: [
+      "Perfect 10.00 SGPA in Semesters II, IV, and VI",
+      "Core coursework in Data Structures, OOP, DBMS, Machine Learning & Software Engineering",
+    ],
   },
 ];
 
@@ -55,23 +40,23 @@ export const achievementsList: AchievementItem[] = [
     issuer: "Vidyalankar Institute of Technology, Mumbai",
     category: "Award",
     description:
-      "Awarded Second Prize at the annual engineering project exhibition for ResearchMind, our evidence-grounded multi-agent RAG research assistant.",
+      "Awarded Second Prize at the annual engineering project exhibition for ResearchMind, our evidence-grounded multi-agent research assistant.",
   },
   {
     id: "sgpa",
     title: "Academic Excellence — Perfect 10.00 SGPA (Semesters II, IV & VI)",
-    issuer: "Vidyalankar Institute of Technology / University of Mumbai",
+    issuer: "Vidyalankar Institute of Technology",
     category: "Academic",
     description:
-      "Maintained a cumulative CGPI of 9.84 across B.Tech Information Technology with three perfect 10.00 semester GPAs.",
+      "Maintained a cumulative CGPI of 9.84 in B.Tech Information Technology with three perfect 10.00 semester GPAs.",
   },
   {
     id: "codesprint",
     title: "Top 5 Finalist — CodeSprint Hackathon",
-    issuer: "CSI-VIT (Computer Society of India, VIT Chapter)",
+    issuer: "CSI-VIT",
     category: "Competition",
     description:
-      "Ranked among the top five finalist teams in the CSI-VIT competitive software development hackathon.",
+      "Placed among the top five finalist teams in the CSI-VIT software engineering hackathon.",
   },
   {
     id: "iitb",
@@ -79,7 +64,7 @@ export const achievementsList: AchievementItem[] = [
     issuer: "IIT Bombay",
     category: "Certification",
     description:
-      "Completed the intensive offline technical course on microwave satellite data processing conducted by IIT Bombay.",
+      "Completed the offline technical course on microwave satellite data processing conducted by IIT Bombay.",
   },
   {
     id: "tcs-ion",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,7 +25,9 @@ export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const resolvedSlug =
+    slug === "autonova-outreach-dashboard" ? "autonova-lead-generation" : slug;
+  const project = getProjectBySlug(resolvedSlug);
   if (!project) {
     return { title: "Project Not Found" };
   }
@@ -43,6 +45,9 @@ export default async function ProjectCaseStudyPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
+  if (slug === "autonova-outreach-dashboard") {
+    redirect("/projects/autonova-lead-generation");
+  }
   const project = getProjectBySlug(slug);
 
   if (!project) {
@@ -108,6 +113,19 @@ export default async function ProjectCaseStudyPage({
               <GitHubIcon className="h-4 w-4" />
               <span>View Repository</span>
             </a>
+
+            {project.secondaryRepos?.map((repo) => (
+              <a
+                key={repo.url}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                <span>{repo.label}</span>
+              </a>
+            ))}
 
             {project.liveUrl && (
               <a

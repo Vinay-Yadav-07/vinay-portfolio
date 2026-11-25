@@ -22,13 +22,14 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "Portfolio of Vinay Yadav, Software Engineer in Mumbai specializing in Full-Stack Development, Multi-Agent RAG AI Systems, Machine Learning, and Python/FastAPI Automation.",
+    "Portfolio of Vinay Yadav, Software Engineer in Mumbai working across Full-Stack Development, Backend Engineering, AI/ML, Data Science, and Python Automation.",
   keywords: [
     "Vinay Yadav",
     "Vinay Yadav Portfolio",
     "Vinay Yadav Software Engineer",
     "Vinay Yadav Full Stack Developer",
-    "Vinay Yadav AI Developer",
+    "Vinay Yadav AI ML Engineer",
+    "Vinay Yadav Data Science",
     "Vinay Yadav Mumbai",
   ],
   authors: [{ name: profile.name, url: profile.github }],
