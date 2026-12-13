@@ -80,7 +80,7 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
   return (
     <div className="space-y-8">
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#111116] sm:p-6">
+      <div className="card-elevated rounded-2xl border border-zinc-200/90 bg-white p-4 dark:border-white/[0.08] dark:bg-[#111116] sm:p-6">
         <div className="grid gap-4 md:grid-cols-12">
           {/* Search */}
           <div className="md:col-span-5">

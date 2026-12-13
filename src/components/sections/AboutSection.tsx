@@ -10,13 +10,16 @@ const focusHighlights = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="border-b border-zinc-200 py-20 dark:border-white/[0.07] sm:py-24">
+    <section
+      id="about"
+      className="border-b border-zinc-200/80 bg-[#f8f9fc] py-20 dark:border-white/[0.07] dark:bg-[#09090b] sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <span className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
             01 / About Me
           </span>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-zinc-950 dark:text-zinc-100 sm:text-4xl">
             Software engineering foundation across applications, data, and AI.
           </h2>
         </Reveal>
@@ -24,8 +27,8 @@ export function AboutSection() {
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
           {/* Portrait */}
           <Reveal className="lg:col-span-4" delay={0.05}>
-            <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-white/[0.08] dark:bg-[#111116]">
-              <div className="relative aspect-[4/4.2] w-full bg-zinc-100 dark:bg-zinc-900">
+            <div className="card-elevated overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 dark:border-white/[0.08] dark:bg-[#111116]">
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
                 <Image
                   src={profile.portraitUrl}
                   alt="Portrait of Vinay Yadav"
@@ -38,20 +41,20 @@ export function AboutSection() {
           </Reveal>
 
           {/* Concise Recruiter-Friendly Summary */}
-          <Reveal className="space-y-6 lg:col-span-8" delay={0.1}>
-            <div className="space-y-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+          <Reveal className="space-y-7 lg:col-span-8" delay={0.1}>
+            <div className="space-y-4 text-base leading-[1.75] text-zinc-700 dark:text-zinc-300 sm:text-[1.05rem]">
               {profile.about.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
 
-            <dl className="grid gap-4 border-t border-zinc-200 pt-6 dark:border-white/[0.08] sm:grid-cols-3">
+            <dl className="grid gap-5 rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-white/[0.08] dark:bg-[#111116] sm:grid-cols-3">
               {focusHighlights.map((item) => (
                 <div key={item.label}>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                     {item.label}
                   </dt>
-                  <dd className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <dd className="mt-1.5 text-sm font-medium text-zinc-950 dark:text-zinc-100">
                     {item.value}
                   </dd>
                 </div>

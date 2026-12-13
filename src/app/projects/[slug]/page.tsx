@@ -62,7 +62,7 @@ export default async function ProjectCaseStudyPage({
       : null;
 
   return (
-    <article className="min-h-screen bg-zinc-50 py-12 dark:bg-[#09090b] sm:py-16">
+    <article className="min-h-screen bg-[#f8f9fc] py-12 dark:bg-[#09090b] sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb back link */}
         <Link

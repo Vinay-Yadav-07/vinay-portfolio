@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-zinc-50 py-14 dark:bg-[#09090b] sm:py-20">
+    <div className="min-h-screen bg-[#f8f9fc] py-14 dark:bg-[#09090b] sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
