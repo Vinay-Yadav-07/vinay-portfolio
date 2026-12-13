@@ -8,19 +8,19 @@ export function FeaturedProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-white/[0.07] bg-[#0b0b0f] py-20 sm:py-24"
+      className="border-b border-zinc-200 bg-zinc-100/60 py-20 dark:border-white/[0.07] dark:bg-[#0b0b0f] sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-indigo-400">
+              <span className="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
                 04 / Featured Projects
               </span>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-4xl">
                 Selected projects across software, AI &amp; automation.
               </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Six representative projects spanning full-stack engineering, multi-agent AI,
                 clinical deep learning, and backend automation. Open any case study for full
                 architecture details.
@@ -29,7 +29,7 @@ export function FeaturedProjectsSection() {
 
             <Link
               href="/projects"
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-indigo-400/35 bg-indigo-500/15 px-4 py-2.5 text-sm font-medium text-indigo-200 transition-colors hover:border-indigo-400/60 hover:bg-indigo-500/25 hover:text-white"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-indigo-500/35 bg-indigo-500/10 px-4 py-2.5 text-sm font-medium text-indigo-700 transition-colors hover:border-indigo-500/60 hover:bg-indigo-500/20 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200 dark:hover:border-indigo-400/60 dark:hover:bg-indigo-500/25 dark:hover:text-white"
             >
               <span>All {projects.length} Projects</span>
               <ArrowRight className="h-4 w-4" />

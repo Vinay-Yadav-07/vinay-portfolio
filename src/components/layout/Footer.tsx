@@ -24,17 +24,19 @@ export function Footer() {
   const year = useSyncExternalStore(emptySubscribe, getClientYear, getServerYear);
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#070709]">
+    <footer className="border-t border-zinc-200 bg-zinc-100/70 dark:border-white/[0.08] dark:bg-[#070709]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-indigo-400/30 bg-indigo-500/15 font-mono text-xs font-bold text-indigo-300">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-indigo-500/30 bg-indigo-500/10 font-mono text-xs font-bold text-indigo-600 dark:border-indigo-400/30 dark:bg-indigo-500/15 dark:text-indigo-300">
                 {profile.initials}
               </span>
-              <span className="text-base font-semibold text-zinc-100">{profile.name}</span>
+              <span className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                {profile.name}
+              </span>
             </div>
-            <p className="text-sm text-zinc-400">{profile.title}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">{profile.title}</p>
             <p className="font-mono text-xs text-zinc-500">{profile.location}</p>
           </div>
 
@@ -43,7 +45,7 @@ export function Footer() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+                className="text-sm text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 {item.label}
               </Link>
@@ -56,7 +58,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+              className="rounded-lg border border-zinc-200 bg-white p-2.5 text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-400 dark:hover:border-white/20 dark:hover:text-white"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
@@ -65,28 +67,28 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+              className="rounded-lg border border-zinc-200 bg-white p-2.5 text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-400 dark:hover:border-white/20 dark:hover:text-white"
             >
               <LinkedInIcon className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${profile.email}`}
               aria-label="Email Vinay Yadav"
-              className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+              className="rounded-lg border border-zinc-200 bg-white p-2.5 text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-400 dark:hover:border-white/20 dark:hover:text-white"
             >
               <Mail className="h-4 w-4" />
             </a>
             <a
               href={profile.phoneHref}
               aria-label="Call Vinay Yadav"
-              className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+              className="rounded-lg border border-zinc-200 bg-white p-2.5 text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-400 dark:hover:border-white/20 dark:hover:text-white"
             >
               <Phone className="h-4 w-4" />
             </a>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-white/[0.06] pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-zinc-200 pt-6 text-xs text-zinc-500 dark:border-white/[0.06] sm:flex-row sm:items-center">
           <p>© {year} {profile.name}. Built with Next.js, TypeScript &amp; Tailwind CSS.</p>
           <p className="font-mono">{profile.email}</p>
         </div>

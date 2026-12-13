@@ -46,11 +46,11 @@ export interface Project {
     url: string;
   }[];
   liveUrl?: string;
-  screenshots?: {
+  coverImage: {
     src: string;
     alt: string;
-    caption: string;
-  }[];
+    isScreenshot: boolean;
+  };
   visualTheme: {
     accent: "indigo" | "cyan" | "emerald" | "amber" | "violet";
     badge: string;
@@ -105,6 +105,11 @@ export const projects: Project[] = [
       "PyTorch",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/research-assistant-dev",
+    coverImage: {
+      src: "/images/projects/researchmind/cover.jpg",
+      alt: "Technical illustration for ResearchMind multi-agent RAG system",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "indigo",
       badge: "NAVONMESH 2026 · 2nd Prize",
@@ -198,6 +203,11 @@ export const projects: Project[] = [
       "BioMistral-7B (QLoRA)",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/Multilabel-Discharge-Medication-Recommendation",
+    coverImage: {
+      src: "/images/projects/medrec/cover.jpg",
+      alt: "Technical illustration for MedRec Ensemble clinical NLP pipeline",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "violet",
       badge: "Academic Research Prototype",
@@ -296,6 +306,11 @@ export const projects: Project[] = [
         url: "https://github.com/Vinay-Yadav-07/AI-Powered-Cold-Email-Outreach-System-Autonova",
       },
     ],
+    coverImage: {
+      src: "/images/projects/autonova/cover.jpg",
+      alt: "Technical illustration for AutoNova B2B lead and outreach pipeline",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "cyan",
       badge: "Internship · AutoNova",
@@ -378,33 +393,11 @@ export const projects: Project[] = [
       "Vitest",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/Play_Again",
-    screenshots: [
-      {
-        src: "/images/projects/playagain/01_landing_page.png",
-        alt: "PlayAgain landing page hero and categories",
-        caption: "Landing page with campus circular-reuse value proposition",
-      },
-      {
-        src: "/images/projects/playagain/03_marketplace_browse.png",
-        alt: "PlayAgain marketplace browse and filtering interface",
-        caption: "Marketplace grid with sport, condition, and transaction-type filters",
-      },
-      {
-        src: "/images/projects/playagain/07_listing_detail_page.png",
-        alt: "PlayAgain equipment listing detail page",
-        caption: "Equipment detail view with campus pickup location and enquiry actions",
-      },
-      {
-        src: "/images/projects/playagain/09_authenticated_dashboard.png",
-        alt: "PlayAgain authenticated user dashboard",
-        caption: "Authenticated seller/buyer dashboard managing listings and enquiries",
-      },
-      {
-        src: "/images/projects/playagain/12_live_analytics_and_database_metrics.png",
-        alt: "PlayAgain live analytics and database metrics",
-        caption: "Live SQLite analytics dashboard",
-      },
-    ],
+    coverImage: {
+      src: "/images/projects/playagain/01_landing_page.png",
+      alt: "PlayAgain marketplace landing page screenshot",
+      isScreenshot: true,
+    },
     visualTheme: {
       accent: "emerald",
       badge: "TypeScript Full-Stack",
@@ -485,6 +478,11 @@ export const projects: Project[] = [
     ],
     githubUrl:
       "https://github.com/Vinay-Yadav-07/UdyamSaarthi-AI-Driven-Scheme-Matching-for-Marginalized-Entrepreneurs",
+    coverImage: {
+      src: "/images/projects/udyamsaarthi/cover.jpg",
+      alt: "Technical illustration for UdyamSaarthi scheme matching and geospatial locator",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "emerald",
       badge: "SIH26092 · Civic-Tech",
@@ -565,6 +563,11 @@ export const projects: Project[] = [
       "JavaScript",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/WanderlustProject",
+    coverImage: {
+      src: "/images/projects/wanderlust/cover.jpg",
+      alt: "Technical illustration for Wanderlust travel accommodation platform",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "amber",
       badge: "Node.js + MongoDB MVC",
@@ -638,13 +641,11 @@ export const projects: Project[] = [
       "CSS3",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/GymGuard-Injury_Risk_Prediction_System",
-    screenshots: [
-      {
-        src: "/images/projects/gymguard/model_evaluation.png",
-        alt: "GymGuard Bayesian Network evaluation metrics and charts",
-        caption: "Model evaluation plots generated from GymGuard evaluation pipeline",
-      },
-    ],
+    coverImage: {
+      src: "/images/projects/gymguard/model_evaluation.png",
+      alt: "GymGuard Bayesian Network evaluation metrics and charts",
+      isScreenshot: true,
+    },
     visualTheme: {
       accent: "indigo",
       badge: "Bayesian Network",
@@ -714,6 +715,11 @@ export const projects: Project[] = [
       "JavaScript",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/Disease-Diagnosis-System",
+    coverImage: {
+      src: "/images/projects/meddiag/cover.jpg",
+      alt: "Technical illustration for MedDiag AI Bayesian Network and HMM system",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "violet",
       badge: "Bayesian + HMM",
@@ -784,6 +790,11 @@ export const projects: Project[] = [
       "Scikit-learn",
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/FuzzyMind-Fuzzy-Logic-Sentiment-Analysis",
+    coverImage: {
+      src: "/images/projects/fuzzymind/cover.jpg",
+      alt: "Technical illustration for FuzzyMind Mamdani Fuzzy Inference System",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "amber",
       badge: "Mamdani Fuzzy FIS",
@@ -853,6 +864,11 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Vinay-Yadav-07/Sky-Snap-Essence",
     liveUrl: "https://cc-sable-seven.vercel.app",
+    coverImage: {
+      src: "/images/projects/skysnap/cover.jpg",
+      alt: "Technical illustration for Sky Snap Essence cloud photo gallery",
+      isScreenshot: false,
+    },
     visualTheme: {
       accent: "cyan",
       badge: "Deployed on Vercel",
