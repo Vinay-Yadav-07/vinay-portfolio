@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('vinay-portfolio-theme');var isDark=t?t==='dark':true;document.documentElement.classList.toggle('dark',isDark);}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('vinay-portfolio-theme');var isDark=t==='dark';document.documentElement.classList.toggle('dark',isDark);}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const personJsonLd = {
@@ -91,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -17,12 +17,12 @@ function subscribe(callback: () => void) {
 }
 
 function getClientTheme(): "dark" | "light" {
-  if (typeof document === "undefined") return "dark";
+  if (typeof document === "undefined") return "light";
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function getServerTheme(): "dark" | "light" {
-  return "dark";
+  return "light";
 }
 
 export function ThemeToggle() {
