@@ -230,8 +230,8 @@ export function ProjectLibraryClient({ projects }: ProjectLibraryClientProps) {
       {/* Responsive Project Grid */}
       {filteredProjects.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, idx) => (
-            <ProjectCard key={project.slug} project={project} priority={idx < 3} />
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       ) : (

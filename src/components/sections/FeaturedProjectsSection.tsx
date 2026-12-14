@@ -40,7 +40,7 @@ export function FeaturedProjectsSection() {
         <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project, idx) => (
             <Reveal key={project.slug} delay={idx * 0.05}>
-              <ProjectCard project={project} priority={idx < 3} />
+              <ProjectCard project={project} />
             </Reveal>
           ))}
         </div>

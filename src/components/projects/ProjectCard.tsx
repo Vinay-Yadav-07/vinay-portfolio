@@ -2,22 +2,16 @@ import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/icons/BrandIcons";
 import type { Project } from "@/data/projects";
-import { ProjectVisual } from "./ProjectVisual";
 
 interface ProjectCardProps {
   project: Project;
-  priority?: boolean;
 }
 
-export function ProjectCard({ project, priority = false }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const displayedTech = project.cardTechnologies.slice(0, 4);
 
   return (
     <article className="card-elevated group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/30 dark:border-white/[0.08] dark:bg-[#111116] dark:hover:border-white/[0.2] dark:hover:bg-[#14141b]">
-      <Link href={`/projects/${project.slug}`} className="block focus-visible:outline-none">
-        <ProjectVisual project={project} priority={priority} />
-      </Link>
-
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
@@ -41,6 +35,10 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
             {project.title}
           </h3>
         </Link>
+
+        <p className="mt-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+          {project.subtitle} <span aria-hidden="true">·</span> {project.year}
+        </p>
 
         <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           {project.shortDescription}
